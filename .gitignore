@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+dist-ssr/
+
+# Downloaded & generated CC0 photogrammetry assets (~193 MB, regenerated via `npm run setup:assets`)
+public/assets/
+
+# Local promotional videos / marketing renders
+promo/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Editor & OS files
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.local
+.env
+.env.*

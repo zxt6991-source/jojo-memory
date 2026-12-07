@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>鹭岛行 · Egret Island — Three.js PBR Cinema</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <canvas id="gl-canvas"></canvas>
+
+  <!-- Optional 2.39:1 Cinemascope Letterbox Bars -->
+  <div id="letterbox-top" class="letterbox"></div>
+  <div id="letterbox-bottom" class="letterbox"></div>
+
+  <!-- Poetic Opening Film Title Overlay -->
+  <div id="title-overlay" class="title-overlay">
+    <div class="title-cn">鹭 岛 行</div>
+    <div class="title-en">E G R E T &nbsp; I S L A N D</div>
+    <div class="title-sub">轻舟过翠岭，惊起白鹭千</div>
+  </div>
+
+  <!-- Subtle Top Telemetry HUD -->
+  <div id="hud-top" class="hud-top">
+    <div class="brand-mark">
+      <span class="brand-cn">鹭岛行</span>
+      <span class="brand-sep">·</span>
+      <span class="brand-tag">扫描海崖密林 · 2K HDRI · GPU FFT 海洋 · 3D 体积云</span>
+    </div>
+    <div class="telemetry-pill">
+      <span class="stat-item"><i class="dot dot-perch"></i>栖息 <strong id="stat-perched">6,440</strong></span>
+      <span class="stat-div">|</span>
+      <span class="stat-item"><i class="dot dot-fly"></i>振翅 <strong id="stat-airborne">60</strong></span>
+      <span class="stat-div">|</span>
+      <span class="stat-item stat-fps"><span id="stat-fps">60</span> FPS</span>
+    </div>
+  </div>
+
+  <!-- Interactive Hint -->
+  <div id="hint-toast" class="hint-toast">
+    船行经过各座山丘自动惊起白鹭 · W/S 控速停船 · 拖动环顾 · 空格鸣笛惊群 · H 隐藏界面
+  </div>
+
+  <!-- Minimal Single-Row Translucent Cinema Control Dock -->
+  <div id="hud-dock" class="hud-dock">
+    <div class="dock-group" role="group" aria-label="光影氛围">
+      <button class="dock-btn active" data-preset="golden">鎏金落日</button>
+      <button class="dock-btn" data-preset="azure">碧海晴空</button>
+      <button class="dock-btn" data-preset="dawn">薄雾晨曦</button>
+      <button class="dock-btn" data-preset="bluehour">暮色蓝调</button>
+    </div>
+
+    <div class="dock-sep"></div>
+
+    <div class="dock-group" role="group" aria-label="镜头模式">
+      <button class="dock-btn active" data-cam="boat">船头视角</button>
+      <button class="dock-btn" data-cam="cinema">电影运镜</button>
+      <button class="dock-btn" data-cam="orbit">自由环绕</button>
+    </div>
+
+    <div class="dock-sep"></div>
+
+    <div class="dock-group">
+      <button id="btn-throttle" class="dock-btn active" title="切换航速：停船观鹭 / 巡航 / 加速 [W/S]">巡航 1×</button>
+      <button id="btn-wave" class="dock-btn accent" title="船头鸣笛惊起周围鹭群 [Space]">鸣笛惊群</button>
+      <button id="btn-replay" class="dock-btn" title="回到起点重新过岛 [R]">重游鹭岛</button>
+      <button id="btn-cinema-bars" class="dock-btn" title="2.39:1 宽银幕电影画幅 [C]">2.39:1</button>
+      <button id="btn-audio" class="dock-btn" title="开启纯代码合成海浪与振翅音效 [M]">音效关</button>
+    </div>
+  </div>
+
+  <div id="error-banner" class="error-banner hidden"></div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

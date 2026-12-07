@@ -1,0 +1,35 @@
+{
+  "name": "egret-island-cinema",
+  "version": "2.0.0",
+  "description": "鹭岛行 · Egret Island — Real-time Three.js WebGL2 PBR coastal island & 6,500-egret flock simulator with GPU FFT JONSWAP ocean, volumetric clouds, hydraulic erosion, and CC0 photogrammetry scans.",
+  "license": "MIT",
+  "type": "module",
+  "keywords": [
+    "threejs",
+    "webgl2",
+    "pbr",
+    "fft-ocean",
+    "volumetric-clouds",
+    "boids",
+    "egret",
+    "procedural-generation",
+    "hydraulic-erosion"
+  ],
+  "scripts": {
+    "dev": "vite --port 8765 --host",
+    "build": "vite build",
+    "preview": "vite preview --port 8765 --host",
+    "fetch-assets": "node scripts/fetch-assets.mjs",
+    "optimize-assets": "node scripts/optimize-scans.mjs",
+    "setup:assets": "node scripts/fetch-assets.mjs && node scripts/optimize-scans.mjs",
+    "setup:assets:ci": "node scripts/fetch-assets.mjs && node scripts/optimize-scans.mjs --prune-raw"
+  },
+  "dependencies": {
+    "@dgreenheck/ez-tree": "^1.0.21",
+    "postprocessing": "^6.37.1",
+    "three": "^0.174.0"
+  },
+  "devDependencies": {
+    "vite": "^6.2.0"
+  }
+}
